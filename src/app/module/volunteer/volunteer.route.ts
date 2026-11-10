@@ -10,65 +10,75 @@ import { parseFormDataJson } from "../../middleware/parseFormDataJson";
 const router = Router();
 
 router.post(
-	"/apply",
-	auth(UserRole.CITIZEN),
-	validateRequest(volunteerZodValidations.zodVolunteerApplySchema),
-	volunteerControllers.applyForVolunteer,
+  "/apply",
+  auth(UserRole.CITIZEN),
+  validateRequest(volunteerZodValidations.zodVolunteerApplySchema),
+  volunteerControllers.applyForVolunteer,
 );
 
 router.get(
-	"/me",
-	auth(UserRole.CITIZEN, UserRole.VOLUNTEER),
-	volunteerControllers.getMyProfile,
+  "/me",
+  auth(UserRole.CITIZEN, UserRole.VOLUNTEER),
+  volunteerControllers.getMyProfile,
 );
 
 router.get(
-	"/applications",
-	auth(UserRole.ADMIN),
-	volunteerControllers.getAllApplications,
+  "/applications",
+  auth(UserRole.ADMIN),
+  volunteerControllers.getAllApplications,
 );
 
 router.patch(
-	"/applications/:userId/review",
-	auth(UserRole.ADMIN),
-	validateRequest(volunteerZodValidations.zodVolunteerReviewSchema),
-	volunteerControllers.reviewApplication,
+  "/applications/:userId/review",
+  auth(UserRole.ADMIN),
+  validateRequest(volunteerZodValidations.zodVolunteerReviewSchema),
+  volunteerControllers.reviewApplication,
 );
 
 router.post(
-	"/complaints/:complaintId/apply",
-	auth(UserRole.VOLUNTEER),
-	validateRequest(volunteerZodValidations.zodComplaintVolunteerApplySchema),
-	volunteerControllers.applyForComplaint,
+  "/complaints/:complaintId/apply",
+  auth(UserRole.VOLUNTEER),
+  validateRequest(volunteerZodValidations.zodComplaintVolunteerApplySchema),
+  volunteerControllers.applyForComplaint,
 );
 
 router.get(
-	"/complaints/:complaintId/applications",
-	auth(UserRole.ADMIN),
-	volunteerControllers.getComplaintApplications,
+  "/complaints/:complaintId/applications",
+  auth(UserRole.ADMIN),
+  volunteerControllers.getComplaintApplications,
+);
+router.get(
+  "/complaints/:complaintId/my-application",
+  auth(UserRole.VOLUNTEER),
+  volunteerControllers.getMyAppliedApplicationDetails,
+);
+router.get(
+  "/complaints/:complaintId/my-application",
+  auth(UserRole.VOLUNTEER),
+  volunteerControllers.getMyAppliedApplicationDetails,
 );
 
 router.patch(
-	"/complaints/:complaintId/accept/:volunteerId",
-	auth(UserRole.ADMIN),
-	volunteerControllers.acceptVolunteer,
+  "/complaints/:complaintId/accept/:volunteerId",
+  auth(UserRole.ADMIN),
+  volunteerControllers.acceptVolunteer,
 );
 
 router.patch(
-	"/complaints/:complaintId/status",
-	auth(UserRole.VOLUNTEER),
-	upload.array("solutionImages", 5),
-	parseFormDataJson,
-	validateRequest(
-		volunteerZodValidations.submitComplaintStatusValidationSchema,
-	),
-	volunteerControllers.submitComplaintStatus,
+  "/complaints/:complaintId/status",
+  auth(UserRole.VOLUNTEER),
+  upload.array("solutionImages", 5),
+  parseFormDataJson,
+  validateRequest(
+    volunteerZodValidations.submitComplaintStatusValidationSchema,
+  ),
+  volunteerControllers.submitComplaintStatus,
 );
 
 router.patch(
-	"/complaints/:complaintId/resolve/:volunteerId",
-	auth(UserRole.ADMIN),
-	volunteerControllers.resolveComplaint,
+  "/complaints/:complaintId/resolve/:volunteerId",
+  auth(UserRole.ADMIN),
+  volunteerControllers.resolveComplaint,
 );
 
 export const volunteerRouter = router;

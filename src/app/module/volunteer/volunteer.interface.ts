@@ -1,16 +1,22 @@
 export interface IVolunteerApplyPayload {
-	bio?: string;
-	skills?: string[];
+  bio?: string;
+  skills?: string[];
 }
 
 export interface IVolunteerReviewPayload {
-	status: "APPROVED" | "REJECTED";
+  status: "APPROVED" | "REJECTED";
 }
 
 export interface IComplaintVolunteerApplyPayload {
-	message?: string;
+  message?: string;
 }
 
 export interface IComplaintVolunteerStatusPayload {
-	statusNote: string;
+  statusNote: string;
 }
+
+export type ResolvedComplaintsQuery = {
+  page?: number;
+  limit: number;
+  categoryId?: string;
+};

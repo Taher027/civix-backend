@@ -1,8 +1,8 @@
 import cookieParser from "cookie-parser";
 import express, {
-	type Application,
-	type Request,
-	type Response,
+  type Application,
+  type Request,
+  type Response,
 } from "express";
 import config from "./app/config";
 import cors from "cors";
@@ -17,17 +17,17 @@ import { volunteerRouter } from "./app/module/volunteer/volunteer.route";
 import { DonationRoutes } from "./app/module/donate/donate.route";
 const app: Application = express();
 app.use(
-	cors({
-		origin: config.app_url,
-		credentials: true,
-	}),
+  cors({
+    origin: config.app_url,
+    credentials: true,
+  }),
 );
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
 app.get("/", (req: Request, res: Response) => {
-	res.send("Hello, World!");
+  res.send("Server is running");
 });
 app.use("/api/user", userRoute);
 app.use("/api/auth", authRouter);
